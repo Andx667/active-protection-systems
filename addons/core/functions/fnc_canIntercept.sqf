@@ -77,6 +77,6 @@ if (abs _elevation > _elevateLim) exitWith { format ["outside elevation (%1 deg)
 
 // los check from aps module
 private _intersects = lineIntersectsWith [_apsPosition, _projectilePosition, _vehicle, _projectile];
-if (count _intersects > 0) exitWith { format ["no line of sight (%1)", _intersects apply {typeOf _x}] call _reject };
+if (_intersects isNotEqualTo []) exitWith { format ["no line of sight (%1)", _intersects apply {typeOf _x}] call _reject };
 
 true
